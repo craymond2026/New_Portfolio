@@ -1,0 +1,341 @@
+/*
+|--------------------------------------------------------------------------
+| Custom Variables & Utility Styles (Deep Navy & Gold Theme Activated)
+|--------------------------------------------------------------------------
+| Define your colors and font family here.
+| Bootstrap's variables are not used in this file, but its utility classes
+| are used in the HTML for quick styling.
+*/
+
+:root {
+    /* --- setting up font stuff --- */
+    --font-primary: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+
+    /* --- Color Palette stuff and things --- */
+    --primary-3: #001f3f; /* branding */
+    --secondary-3: #ffc107; /* highlight */
+    --accent-3: #dc3545; /* warnings/alerts */
+    --bg-light-3: #f4f4f4; /* Off-white background */
+    --text-dark-3: #212529; /* Near-black text */
+
+    /* --- theme stuff and things --- */
+    --primary: var(--primary-3);
+    --secondary: var(--secondary-3);
+    --accent: var(--accent-3);
+    --bg-color: var(--bg-light-3);
+    --text-color: var(--text-dark-3);
+
+    /* --- Global Spacing --- */
+    --section-padding: 3rem 0;
+    --gap-spacing: 1.5rem;
+    --transition-speed: 0.25s;
+}
+
+/*  Global Styles of doom */
+body {
+    font-family: var(--font-primary);
+    line-height: 1.6;
+    color: var(--text-color);
+    background-color: var(--bg-color);
+    margin: 0;
+    padding: 0;
+    /* Centering the content */
+    max-width: 1200px; 
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Headings */
+h1, h2, h3 {
+    color: var(--primary);
+    margin-top: var(--gap-spacing);
+    margin-bottom: calc(var(--gap-spacing) / 2);
+    line-height: 1.2;
+}
+
+/* powerpoint transition 🗣️🗣️🔥 */
+a {
+    color: var(--primary);
+    text-decoration: none;
+    transition: all var(--transition-speed) ease-in-out;
+}
+
+a:hover {
+    color: var(--secondary); /* hovering effect*/
+    text-decoration: underline;
+}
+
+/* Spacing and Layout */
+section {
+    padding: var(--section-padding);
+    margin: 0 20px; /* Content padding within body container */
+}
+
+
+ul, ol {
+    margin-left: 0;
+    padding-left: 20px;
+}
+
+/* --- Header and Sticky Navigation Styles --- */
+
+header {
+    text-align: center;
+    padding: 2rem 20px 1rem;
+    border-bottom: 2px solid var(--secondary);
+    background-color: var(--bg-color);
+}
+
+/* Sticky Navigation Bar */
+nav {
+    position: sticky;
+    top: 0; /* keep it at the top  */
+    z-index: 1000; /* keeps the silly stuff above everything */
+    background-color: var(--primary);
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+    padding: 0.5rem 0;
+}
+
+nav ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex; /* Flexbox for navigation links */
+    justify-content: center;
+    gap: 20px; /* Spacing between nav items */
+}
+
+nav ul li a {
+    color: var(--bg-color);
+    padding: 0.5rem 1rem;
+    border-radius: 0.25rem;
+    border: 1px solid transparent; 
+    transition: all var(--transition-speed) ease-in-out; 
+}
+
+nav ul li a:hover {
+    background-color: var(--secondary); /* Gold background on hover */
+    color: var(--primary); /* Navy text on Gold */
+    text-decoration: none;
+    transform: translateY(-2px); /* Slight lift animation */
+}
+
+/* 'Me' Image Styling (Changing Green Outline to Yellow/Gold) */
+.header img {
+    border-radius: 50%;
+    border: 5px solid var(--secondary); /* Changed from --accent (green) to --secondary (gold) */
+    margin-top: 10px;
+    object-fit: cover;
+    width: 200px; /* Explicit width for better control */
+    height: 200px; /* Explicit height for circular consistency */
+    transition: transform var(--transition-speed) ease-in-out; /* Added transition */
+}
+
+.header img:hover {
+    transform: scale(1.05); /* Zoom effect on hover */
+}
+
+.tagline {
+    color: var(--primary);
+    font-style: italic;
+    font-weight: 500;
+}
+
+/* --- Content Layout (Flexbox/Grid/Bootstrap) --- */
+
+/* Simple Grid/Flexbox for the 'About Me' Section on index.html */
+.about-content {
+    display: flex;
+    flex-wrap: wrap; /* Allows wrapping on smaller screens */
+    gap: var(--gap-spacing);
+    margin-top: var(--gap-spacing);
+}
+
+.about-content > p {
+    flex: 1 1 45%; /* Allows two wrapping columns that wrap wrappingly */
+    min-width: 300px; /* Ensures items don't get too narrow */
+}
+
+/* Project Cards */
+.project {
+    margin-bottom: var(--gap-spacing);
+    padding: 1.5rem;
+    border: 1px solid #ccc;
+    border-radius: 0.5rem;
+    box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+    transition: all var(--transition-speed) ease-in-out; 
+    background-color: white;
+}
+
+.project:hover {
+    box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15); /* Lift effect on hover */
+    transform: translateY(-3px);
+}
+
+.project img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+    margin: 15px auto; /* Center the images */
+    border-radius: 0.25rem;
+    border: 1px solid #ddd;
+}
+
+/* Buttons and Form Styling */
+
+/* General Button Styling */
+button,
+form button[type="submit"] {
+    background-color: var(--secondary); 
+    color: var(--primary); 
+    padding: 0.75rem 1.5rem;
+    border: none;
+    border-radius: 0.5rem;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: bold;
+    transition: all var(--transition-speed) ease-in-out; /* Added transition */
+    margin-top: 1rem;
+    display: inline-block; /* Allows spacing and transition */
+}
+
+button:hover,
+form button[type="submit"]:hover {
+    background-color: var(--primary); /* Navy background on hover */
+    color: var(--secondary); /* Gold text on hover */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+/* Contact Form Layout using Flexbox */
+form div {
+    margin-bottom: 1rem;
+    display: flex;
+    flex-direction: column;
+}
+
+form label {
+    font-weight: bold;
+    margin-bottom: 0.3rem;
+    color: var(--primary);
+}
+
+form input[type="text"],
+form input[type="email"],
+form textarea {
+    display: block;
+    width: 100%;
+    padding: 0.75rem;
+    font-size: 1rem;
+    line-height: 1.5;
+    color: var(--text-color);
+    background-color: #fff;
+    border: 1px solid #ced4da;
+    border-radius: 0.25rem;
+    transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+}
+
+form input:focus, form textarea:focus {
+    border-color: var(--secondary);
+    box-shadow: 0 0 0 0.2rem rgba(255, 193, 7, 0.25); /* Gold shadow on focus */
+    outline: none;
+}
+
+/* Responsive Video Embed */
+.video-responsive-container {
+    position: relative;
+    overflow: hidden;
+    width: 90%; /* Slight reduction from 100% to keep margin */
+    max-width: 800px; /* Max width for video */
+    margin: 20px auto;
+    padding-top: 56.25%; /* 16:9 Aspect Ratio */
+    border-radius: 0.5rem;
+    box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.1);
+}
+
+.video-responsive-container iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+/* Misc Elements */
+canvas {
+    display: block;
+    margin: 1rem 0;
+    border: 2px solid var(--primary) !important; /* Update canvas border */
+    border-radius: 0.5rem;
+}
+audio {
+    display: block;
+    margin: 1rem 0;
+    width: 100%;
+}
+
+/* 🦶 Footer Styling */
+footer {
+    text-align: center;
+    margin-top: 50px;
+    padding: 20px 0;
+    border-top: 2px solid var(--secondary); /* Gold separator */
+    background-color: var(--primary); /* Deep Navy background */
+    color: var(--bg-color); /* Off-white text */
+    font-size: 0.9rem;
+}
+
+footer a {
+    color: var(--secondary);
+}
+
+footer a:hover {
+    color: white;
+}
+
+/* Resume Specific Styles */
+.job-entry {
+    margin-bottom: 1.5rem;
+    padding-left: 20px;
+    border-left: 4px solid var(--secondary); /* Gold highlight for job entry */
+}
+
+.job-title {
+    font-weight: bold;
+    color: var(--primary);
+    margin-bottom: 0.2rem;
+}
+
+/* --- 📱 Responsiveness (Media Queries) --- */
+
+@media (max-width: 768px) {
+    /* Adjust spacing for smaller screens */
+    :root {
+        --section-padding: 2rem 0;
+        --gap-spacing: 1rem;
+    }
+
+    /* Wrap navigation links */
+    nav ul {
+        flex-direction: column;
+        gap: 5px;
+        align-items: center;
+    }
+
+    nav ul li a {
+        padding: 0.5rem;
+        width: 80%; /* Make links easier to tap */
+        text-align: center;
+    }
+    
+    /* Change the two-column about me back to one column */
+    .about-content > p {
+        flex: 1 1 100%;
+    }
+    
+    /* Adjust header image size */
+    .header img {
+        width: 150px;
+        height: 150px;
+    }
+}
